@@ -1,0 +1,82 @@
+/* Weather app — refined, responsive, accessible */
+:root{
+    --bg-a: #0f172a;
+    --bg-b: #06202b;
+    --panel: rgba(255,255,255,0.06);
+    --glass: rgba(255,255,255,0.06);
+    --muted: #9aa3ae;
+    --accent: #60a5fa;
+    --accent-2: #34d399;
+    --card-radius: 14px;
+    --shadow-sm: 0 6px 18px rgba(2,6,23,0.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#e6eef6}
+body{
+    background: radial-gradient(700px 300px at 10% 8%, rgba(255,255,255,0.03), transparent),
+                            linear-gradient(180deg,#2b5876 0%, #4e4376 100%);
+    display:flex;align-items:flex-start;justify-content:center;padding:48px 20px;
+}
+.app-wrap{width:100%;max-width:1100px}
+.hero{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;margin-bottom:14px}
+h1{margin:0 0 8px 0;font-size:1.35rem;color:rgba(230,242,255,0.95)}
+#weatherContainer{
+    display:grid;
+    grid-template-columns:repeat(3,260px);
+    gap:26px 26px;
+    justify-content:center;
+    align-items:start;
+}
+.weather-card{
+    width:260px;
+    height:320px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius:14px;
+    padding:20px 18px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:10px;
+    transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s;
+    backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 12px 40px rgba(6,21,57,0.35);
+}
+.weather-card:hover{transform:translateY(-10px);box-shadow:0 22px 54px rgba(6,21,57,0.5)}
+.icon{width:112px;height:112px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));box-shadow:inset 0 -6px 12px rgba(0,0,0,0.12)}
+.card-title .date{font-size:0.9rem;font-weight:600;color:rgba(230,242,255,0.95)}
+.temp{font-size:48px;font-weight:800;color:rgba(255,255,255,0.95);line-height:1}
+.summary{color:rgba(230,242,255,0.88);font-size:0.95rem}
+.days{margin-top:6px;display:flex;flex-direction:column;gap:6px;color:rgba(230,242,255,0.7);font-size:0.78rem}
+.days .d{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.012),transparent)}
+.meta{display:none}
+.empty-state{padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center;color:var(--muted)}
+
+/* Utilities */
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Focus styles for keyboard users */
+.weather-card:focus{outline:3px solid rgba(96,165,250,0.16)}
+
+@media (max-width:640px){
+    body{padding:26px 12px}
+    .icon{width:44px;height:44px}
+    .temp{font-size:1.4rem}
+}
+
+@media (max-width:480px){
+    #weatherContainer{grid-template-columns:repeat(2,240px);gap:18px}
+    .weather-card{width:240px;height:auto;padding:16px}
+    .icon{width:88px;height:88px;font-size:44px}
+    .temp{font-size:40px}
+}
+
+@media (max-width:360px){
+    #weatherContainer{grid-template-columns:repeat(1,260px)}
+}
+
+/* Helpful class mapping for existing JS markup */
+/* JS currently renders: <h3>date</h3> <h4>tempC</h4> <h4>tempF</h4> <p>summary</p>
+     The selectors below style those elements robustly even without HTML changes */
+.weather-card h3{margin:0;font-size:0.95rem;font-weight:600;color:#e6f2ff}
+.weather-card h4{margin:0;font-size:1.15rem;font-weight:700;color:#f8fafc}
+.weather-card p{margin:8px 0 0 0;color:var(--muted);font-size:0.92rem}
+
